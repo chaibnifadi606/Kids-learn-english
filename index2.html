@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kids Learning - Alphabet, Numbers & Colors</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffe4e1, #ffd700);
+    color: #333;
+    text-align: center;
+  }
+
+  header {
+    background-color: #ff69b4;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2em;
+    color: white;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    background-color: #fff0f5;
+    padding: 10px 0;
+    gap: 20px;
+  }
+
+  nav button {
+    font-size: 1.2em;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    background-color: #ff69b4;
+    color: white;
+    transition: all 0.3s;
+  }
+
+  nav button:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+  }
+
+  .page {
+    display: none;
+    padding: 20px;
+  }
+
+  .active {
+    display: block;
+  }
+
+  h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #ff69b4;
+  }
+
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .item {
+    background: #fff;
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .item:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .item img {
+    width: 100px;
+    height: 100px;
+    border-radius: 15px;
+  }
+
+  
+  .color-swatch {
+    width: 100px;
+    height: 100px;
+    border-radius: 20px;
+    border: 3px solid #555;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Kids Learning Fun</h1>
+</header>
+
+<nav>
+  <button onclick="showPage('alphabet')">Alphabet</button>
+  <button onclick="showPage('numbers')">Numbers</button>
+  <button onclick="showPage('colors')">Colors</button>
+</nav>
+
+<div id="alphabet" class="page active">
+  <h2>Learn the Alphabet</h2>
+  <div class="items" id="alphabet-container"></div>
+</div>
+
+<div id="numbers" class="page">
+  <h2>Learn Numbers</h2>
+  <div class="items" id="numbers-container"></div>
+</div>
+
+<div id="colors" class="page">
+  <h2>Learn Colors</h2>
+  <div class="items" id="colors-container"></div>
+</div>
+
+<script>
+    const alphabet = [
+    { letter: 'A', image: './Alphabet/A (6).png' },
+    { letter: 'B', image: './Alphabet/B (5).png' },
+    { letter: 'C', image: './Alphabet/C (1).png' },
+    { letter: 'D', image: './Alphabet/D (6).png' },
+    { letter: 'E', image: './Alphabet/E (4).png' },
+    { letter: 'F', image: './Alphabet/F (7).png' },
+    { letter: 'G', image: './Alphabet/G (9).png' },
+    { letter: 'H', image: './Alphabet/H (3).png' },
+    { letter: 'I', image: './Alphabet/I (12).png' },
+    { letter: 'J', image: './Alphabet/J (2).png' },
+    { letter: 'K', image: './Alphabet/K (6).png' },
+    { letter: 'L', image: './Alphabet/L (8).png' },
+    { letter: 'M', image: './Alphabet/M (2).png' },
+    { letter: 'N', image: './Alphabet/N (10).png' },
+    { letter: 'O', image: './Alphabet/O (9).png' },
+    { letter: 'P', image: './Alphabet/P (11).png' },
+    { letter: 'Q', image: './Alphabet/Q (2).png' },
+    { letter: 'R', image: './Alphabet/R (10).png' },
+    { letter: 'S', image: './Alphabet/S (5).png' },
+    { letter: 'T', image: './Alphabet/T (2).png' },
+    { letter: 'U', image: './Alphabet/U (13).png' },
+    { letter: 'V', image: './Alphabet/V (9).png' },
+    { letter: 'W', image: './Alphabet/W (4).png' },
+    { letter: 'X', image: './Alphabet/X (6).png' },
+    { letter: 'Y', image: './Alphabet/Y (1).png' },
+    { letter: 'Z', image: './Alphabet/Z (4).png' }
+  ];
+
+  const numbers = [
+    { number: 1, image: './_NUMBERS/1 (1).png' },
+    { number: 2, image: './_NUMBERS/2 (3).png' },
+    { number: 3, image: './_NUMBERS/3 (1).png' },
+    { number: 4, image: './_NUMBERS/4 (3).png' },
+    { number: 5, image: './_NUMBERS/5 (3).png' },
+    { number: 6, image: './_NUMBERS/6 (01).png' },
+    { number: 7, image: './_NUMBERS/7 (1).png' },
+    { number: 8, image: './_NUMBERS/8 (2).png' },
+    { number: 9, image: './_NUMBERS/9 (01).png' },
+    
+  ];
+
+  const colors = [
+    { colorName: 'Red', hex: '#ff0000', image: 'https://via.placeholder.com/100/ff0000/ffffff?text=Red' },
+    { colorName: 'Blue', hex: '#0000ff', image: 'https://via.placeholder.com/100/0000ff/ffffff?text=Blue' },
+    { colorName: 'Green', hex: '#008000', image: 'https://via.placeholder.com/100/008000/ffffff?text=Green' },
+    { colorName: 'Yellow', hex: '#ffff00', image: 'https://via.placeholder.com/100/ffff00/000000?text=Yellow' },
+    { colorName: 'Orange', hex: '#ffa500', image: 'https://via.placeholder.com/100/ffa500/000000?text=Orange' },
+    { colorName: 'Purple', hex: '#800080', image: 'https://via.placeholder.com/100/800080/ffffff?text=Purple' }
+  ];
+
+  
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+  }
+
+  
+  function createItem(element, container, type) {
+    const div = document.createElement('div');
+    div.className = 'item';
+
+    if (type === 'colors') {
+      const colorBox = document.createElement('div');
+      colorBox.className = 'color-swatch';
+      colorBox.style.backgroundColor = element.hex;
+      div.appendChild(colorBox);
+    } else {
+      const img = document.createElement('img');
+      img.src = element.image;
+      div.appendChild(img);
+    }
+
+    
+    div.addEventListener('click', () => {
+      let textToSpeak = '';
+      if (type === 'alphabet') {
+        textToSpeak = element.letter;
+      } else if (type === 'numbers') {
+        textToSpeak = element.number.toString();
+      } else if (type === 'colors') {
+        textToSpeak = element.colorName;
+      }
+      speak(textToSpeak);
+    });
+
+    container.appendChild(div);
+  }
+
+  
+  function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  
+  const alphabetContainer = document.getElementById('alphabet-container');
+  alphabet.forEach(item => createItem(item, alphabetContainer, 'alphabet'));
+
+  const numbersContainer = document.getElementById('numbers-container');
+  numbers.forEach(item => createItem(item, numbersContainer, 'numbers'));
+
+  const colorsContainer = document.getElementById('colors-container');
+  colors.forEach(item => createItem(item, colorsContainer, 'colors'));
+</script>
+
+</body>
+</html>

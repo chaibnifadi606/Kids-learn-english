@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Learn for Kids - Alphabet, Numbers & Colors</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    color: #ff69b4;
+  }
+  .section {
+    margin: 20px 0;
+  }
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .item {
+    margin: 10px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    border: 2px solid #333;
+    transition: transform 0.2s;
+  }
+  .item img:hover {
+    transform: scale(1.2);
+  }
+</style>
+</head>
+<body>
+
+<h1>Learn the Alphabet, Numbers & Colors</h1>
+
+<div class="section" id="alphabet-section">
+  <h2>Alphabet</h2>
+  <div class="items" id="alphabet-container"></div>
+</div>
+
+<div class="section" id="numbers-section">
+  <h2>Numbers</h2>
+  <div class="items" id="numbers-container"></div>
+</div>
+
+<div class="section" id="colors-section">
+  <h2>Colors</h2>
+  <div class="items" id="colors-container"></div>
+</div>
+
+<script>
+  // Data for alphabet, numbers, and colors
+  const alphabet = [
+    { letter: 'A', image: 'https://via.placeholder.com/80?text=A' },
+    { letter: 'B', image: 'https://via.placeholder.com/80?text=B' },
+    { letter: 'C', image: 'https://via.placeholder.com/80?text=C' },
+    { letter: 'D', image: 'https://via.placeholder.com/80?text=D' },
+    { letter: 'E', image: 'https://via.placeholder.com/80?text=E' },
+    { letter: 'F', image: 'https://via.placeholder.com/80?text=F' },
+    { letter: 'G', image: 'https://via.placeholder.com/80?text=G' },
+    { letter: 'H', image: 'https://via.placeholder.com/80?text=H' },
+    { letter: 'I', image: 'https://via.placeholder.com/80?text=I' },
+    { letter: 'J', image: 'https://via.placeholder.com/80?text=J' },
+    { letter: 'K', image: 'https://via.placeholder.com/80?text=K' },
+    { letter: 'L', image: 'https://via.placeholder.com/80?text=L' },
+    { letter: 'M', image: 'https://via.placeholder.com/80?text=M' },
+    { letter: 'N', image: 'https://via.placeholder.com/80?text=N' },
+    { letter: 'O', image: 'https://via.placeholder.com/80?text=O' },
+    { letter: 'P', image: 'https://via.placeholder.com/80?text=P' },
+    { letter: 'Q', image: 'https://via.placeholder.com/80?text=Q' },
+    { letter: 'R', image: 'https://via.placeholder.com/80?text=R' },
+    { letter: 'S', image: 'https://via.placeholder.com/80?text=S' },
+    { letter: 'T', image: 'https://via.placeholder.com/80?text=T' },
+    { letter: 'U', image: 'https://via.placeholder.com/80?text=U' },
+    { letter: 'V', image: 'https://via.placeholder.com/80?text=V' },
+    { letter: 'W', image: 'https://via.placeholder.com/80?text=W' },
+    { letter: 'X', image: 'https://via.placeholder.com/80?text=X' },
+    { letter: 'Y', image: 'https://via.placeholder.com/80?text=Y' },
+    { letter: 'Z', image: 'https://via.placeholder.com/80?text=Z' }
+  ];
+
+  const numbers = [
+    { number: 1, image: 'https://via.placeholder.com/80?text=1' },
+    { number: 2, image: 'https://via.placeholder.com/80?text=2' },
+    { number: 3, image: 'https://via.placeholder.com/80?text=3' },
+    { number: 4, image: 'https://via.placeholder.com/80?text=4' },
+    { number: 5, image: 'https://via.placeholder.com/80?text=5' },
+    { number: 6, image: 'https://via.placeholder.com/80?text=6' },
+    { number: 7, image: 'https://via.placeholder.com/80?text=7' },
+    { number: 8, image: 'https://via.placeholder.com/80?text=8' },
+    { number: 9, image: 'https://via.placeholder.com/80?text=9' },
+    { number: 10, image: 'https://via.placeholder.com/80?text=10' }
+  ];
+
+  const colors = [
+    { colorName: 'Red', hex: '#ff0000', image: 'https://via.placeholder.com/80/ff0000/ffffff?text=Red' },
+    { colorName: 'Blue', hex: '#0000ff', image: 'https://via.placeholder.com/80/0000ff/ffffff?text=Blue' },
+    { colorName: 'Green', hex: '#008000', image: 'https://via.placeholder.com/80/008000/ffffff?text=Green' },
+    { colorName: 'Yellow', hex: '#ffff00', image: 'https://via.placeholder.com/80/ffff00/000000?text=Yellow' },
+    { colorName: 'Orange', hex: '#ffa500', image: 'https://via.placeholder.com/80/ffa500/000000?text=Orange' },
+    { colorName: 'Purple', hex: '#800080', image: 'https://via.placeholder.com/80/800080/ffffff?text=Purple' }
+  ];
+
+  // Function to create item elements
+  function createItem(element, container, type) {
+    const div = document.createElement('div');
+    div.className = 'item';
+    const img = document.createElement('img');
+    img.src = element.image;
+    img.alt = element[type === 'alphabet' ? 'letter' : 'number' || 'colorName'];
+    div.appendChild(img);
+    container.appendChild(div);
+
+    // Add click event for sound
+    div.addEventListener('click', () => {
+      let textToSpeak = '';
+      if (type === 'alphabet') {
+        textToSpeak = element.letter;
+      } else if (type === 'numbers') {
+        textToSpeak = element.number.toString();
+      } else if (type === 'colors') {
+        textToSpeak = element.colorName;
+      }
+      speak(textToSpeak);
+    });
+  }
+
+  // Function to speak text
+  function speak(text) {
+    const utterance = new SpeechSynthesisUtterance(text);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Populate alphabet
+  const alphabetContainer = document.getElementById('alphabet-container');
+  alphabet.forEach(item => createItem(item, alphabetContainer, 'alphabet'));
+
+  // Populate numbers
+  const numbersContainer = document.getElementById('numbers-container');
+  numbers.forEach(item => createItem(item, numbersContainer, 'numbers'));
+
+  // Populate colors
+  const colorsContainer = document.getElementById('colors-container');
+  colors.forEach(item => createItem(item, colorsContainer, 'colors'));
+</script>
+
+</body>
+</html>
